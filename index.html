@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="viewport"
+ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#18324a">
+
+<link rel="apple-touch-icon" sizes="192x192"
+ href="재방문192x192.png">
+
+<link rel="manifest" href="manifest.json">
+
+<title>재방문</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header class="header">
+  <div class="header-title">재방문</div>
+  <button class="setting-button" id="settingButton" aria-label="설정">⚙️</button>
+
+<div class="record-settings-panel" id="settingsPanel">
+
+  <div class="record-theme-row">
+    <button type="button" class="record-theme-btn" id="lightTheme">
+      ☀ 밝게
+    </button>
+
+    <button type="button" class="record-theme-btn" id="darkTheme">
+      🌙 어둡게
+    </button>
+  </div>
+
+  <div class="record-font-row">
+    <button type="button" class="record-font-btn" id="fontMinus">−</button>
+
+    <div class="record-font-size" id="fontSizeDisplay">100%</div>
+
+    <button type="button" class="record-font-btn" id="fontPlus">＋</button>
+  </div>
+
+</div>
+  </header>
+
+  <main class="main-content">
+
+   <!-- 재방문 화면 -->
+<section id="pageRevisit" class="page">
+
+  <!-- 등록된 집주인 목록 -->
+  <div id="ownerList"></div>
+
+</section>
+
+    <!-- 추가 화면 -->
+   <section id="pageAdd" class="page hidden">
+  <div class="page-heading">새 집주인 등록</div>
+
+ 
+<form id="addForm">
+
+<!-- 사진 -->
+<div class="form-group">
+  <label>사진</label>
+
+  <div class="photo-choice-row">
+
+    <button
+      type="button"
+      class="photo-choice-button"
+      onclick="openCamera()"
+    >
+      📷 사진찍기
+    </button>
+
+    <button
+      type="button"
+      class="photo-choice-button"
+      onclick="openGallery()"
+    >
+      🖼 파일 보관함
+    </button>
+
+  </div>
+
+  <input
+    type="file"
+    id="ownerPhoto"
+    accept="image/*"
+    hidden
+  >
+
+  <div id="photoPreview" class="photo-preview">
+    사진은 여기 표시됩니다.
+  </div>
+</div>
+ 
+  <!-- 주소 -->
+  <div class="form-group">
+  <label for="ownerAddress">주소</label>
+  <textarea
+  id="ownerAddress"
+  rows="1"
+  placeholder="필수: 삼선교로19길 14"
+  style="height:46px; min-height:46px; box-sizing:border-box; padding:0 10px; line-height:44px; text-align:left; resize:none;"
+></textarea>
+  </div>
+
+  <!-- 집주인 구분 -->
+  <div class="form-group">
+    <label>집주인 구분</label>
+
+    <div class="owner-category-row">
+      <div class="owner-category-item">
+        <label for="ownerDay">요일</label>
+        <select id="ownerDay" required>
+          <option value="">필수: 요일</option>
+          <option value="화요일">화요일</option>
+          <option value="수요일">수요일</option>
+          <option value="목요일">목요일</option>
+          <option value="금요일">금요일</option>
+          <option value="토요일">토요일</option>
+          <option value="일요일">일요일</option>
+        </select>
+      </div>
+
+      <div class="owner-category-item">
+        <label for="ownerNumber">구역번호</label>
+        <input
+          type="number"
+          id="ownerNumber"
+          placeholder="필수: 123"
+          inputmode="numeric"
+          required
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- 집주인 정보 -->
+  <div class="form-group">
+    <label>집주인 정보</label>
+
+    <div style="display:flex; gap:8px;">
+      <select id="ownerGender" style="flex:1;">
+        <option value="">필수: 성별</option>
+        <option value="남자">남자</option>
+        <option value="여자">여자</option>
+      </select>
+
+      <select id="ownerAge" style="flex:1;">
+        <option value="">필수: 연령</option>
+        <option value="10~20대">10~20대</option>
+        <option value="30~40대">30~40대</option>
+        <option value="50~60대">50~60대</option>
+        <option value="70~80대">70~80대</option>
+      </select>
+    </div>
+
+    <input type="hidden" id="ownerInfo">
+  </div>
+
+  <!-- 비고 -->
+ <div class="form-group">
+  <label for="ownerMemo">비고</label>
+  <textarea
+  id="ownerMemo"
+  rows="1"
+  placeholder="예: 왕국빌라 1914호"
+  style="height:46px; min-height:46px; box-sizing:border-box; padding:0 10px; line-height:44px; text-align:left; resize:none;"
+></textarea>
+</div>
+
+  <!-- 첫 방문내용 -->
+  <div class="form-group">
+    <label for="visitContent">첫 방문내용</label>
+    <textarea
+  id="visitContent"
+  rows="4"
+  placeholder="제공 출판물 or 대화 내용 기록"
+  style="resize:none;"
+></textarea>
+  </div>
+
+  <!-- 전화번호 -->
+  <div class="form-group">
+    <label for="ownerPhone">전화번호</label>
+    <input
+  type="tel"
+  id="ownerPhone"
+  placeholder="선택 사항 입니다"
+  style="height:46px; box-sizing:border-box; padding:0 10px; line-height:46px;"
+>
+  </div>
+
+  <!-- 최근 방문날짜 -->
+  <div class="form-group">
+    <label for="visitDate">최근 방문날짜</label>
+    <input
+  type="date"
+  id="visitDate"
+  required
+  style="height:46px; box-sizing:border-box;"
+>
+  </div>
+
+  <button type="submit" class="save-button">
+    등록하기
+  </button>
+
+</form>
+
+    </section>
+
+    <!-- 기록 화면 -->
+    <section id="pageRecords" class="page hidden">
+      <div class="page-heading">기록</div>
+      <p class="page-description">저장한 방문 기록을 확인중</p>
+    </section>
+   
+   <!-- 지도 화면 -->
+<section id="pageMap" class="page hidden">
+  <div id="revisitMap"></div>
+  <div id="mapStatus">지도를 불러오는 중입니다.</div>
+</section>
+  </main>
+
+<nav class="bottom-nav">
+  <button class="nav-button" data-page="pageAdd">
+    <span>👤+</span>
+    추가
+  </button>
+
+  <button class="nav-button active" data-page="pageRevisit">
+    <span>🏠</span>
+    재방문
+  </button>
+
+  <button class="nav-button" data-page="pageMap">
+    <span>📍</span>
+    지도
+  </button>
+</nav>
+
+<!-- 기존 자바스크립트 -->
+<!-- 카카오맵 지도 라이브러리 -->
+<script
+src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=c8049699d7027bc748f037f1a3c06b19&libraries=services">
+</script>
+
+<!-- 기존 자바스크립트 -->
+<script src="script.js"></script>
+ 
+</body>
+</html>
