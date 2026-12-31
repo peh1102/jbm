@@ -1,0 +1,1046 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+  background: #f4f6f8;
+  color: #253443;
+  overflow: hidden;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: #18324a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.header-title {
+  font-size: 30px !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.setting-button {
+  position: absolute;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 24px;
+  padding: 10px 4px;
+  line-height: 1;
+}
+
+.main-content {
+  position: fixed;
+  top: 64px;
+  bottom: 76px;
+  left: 0;
+  right: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 5px 8px;
+}
+
+.page {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page-heading {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  color: #7a858f;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #34495b;
+}
+
+.form-group input,
+.form-group textarea {
+  display: block;
+  width: 100%;
+  border: 5px solid #66839d;
+  border-radius: 8px;
+  background: white;
+  color: #253443;
+  padding: 14px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #3374a9;
+  box-shadow: 0 0 0 2px rgba(51, 116, 169, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group input[type="file"] {
+  padding: 11px;
+  font-size: 14px;
+}
+
+.photo-preview {
+  margin-top: 10px;
+  min-height: 90px;
+  border: 1px dashed #cbd5df;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8b969f;
+  font-size: 13px;
+  overflow: hidden;
+  background: #fafbfd;
+}
+
+.photo-preview img {
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.save-button {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #3374a9;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 12px 0 25px;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: white;
+  border-top: 1px solid #e5e9ed;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 10;
+}
+
+.nav-button {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #89939d;
+  font-size: 22px !important;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.nav-button span {
+  font-size: 23px !important;
+  line-height: 1;
+}
+
+.nav-button.active {
+  color: #3374a9;
+}
+
+.owner-category-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.owner-category-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.owner-category-item label {
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.owner-category-item input,
+.owner-category-item select {
+  width: 100%;
+  height: 49px;
+  min-height: 49px;
+  border: 1px solid #d8e0e7;
+  border-radius: 11px;
+  background: white;
+  color: #253443;
+  padding: 0 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  line-height: normal;
+}
+
+/* =========================
+   설정 창 - 밝은 화면
+========================= */
+
+.record-settings-panel {
+  display: none;
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 235px;
+  padding: 12px;
+  z-index: 2100;
+  background: #ffffff;
+  border: 1px solid #d5dce5;
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.2);
+}
+
+.record-settings-panel.show {
+  display: block;
+}
+
+.record-theme-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.record-theme-btn,
+.record-font-btn,
+.record-font-size {
+  height: 42px;
+  border: 1px solid #d5dce5;
+  border-radius: 11px;
+  background: #f1f3f6;
+  color: #26384a;
+  font-weight: bold;
+}
+
+.record-theme-btn {
+  font-size: 14px;
+}
+
+.record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #e8e2ff;
+  color: #35276d;
+}
+
+.record-font-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  gap: 8px;
+}
+
+.record-font-btn {
+  font-size: 22px;
+}
+
+.record-font-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* =========================
+   어두운 화면 설정 창
+========================= */
+
+body.dark .record-settings-panel {
+  background: #20242d;
+  border-color: #3a404b;
+}
+
+body.dark .record-theme-btn,
+body.dark .record-font-btn,
+body.dark .record-font-size {
+  background: #171b22;
+  border-color: #363c47;
+  color: white;
+}
+
+body.dark .record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #302b50;
+  color: white;
+}
+
+/* =========================
+   어두운 화면 전체 적용
+========================= */
+
+body.dark {
+  background: #171b22;
+  color: #e8edf3;
+}
+
+/* 상단 */
+body.dark .header {
+  background: #20242d;
+  color: white;
+}
+
+/* 본문 */
+body.dark .main-content {
+  background: #171b22;
+}
+
+body.dark .page-heading {
+  color: #f1f3f6;
+}
+
+body.dark .page-description {
+  color: #a0aab5;
+}
+
+/* 입력 항목 제목 */
+body.dark .form-group label {
+  color: #dce3eb;
+}
+
+/* 입력창 */
+body.dark .form-group input,
+body.dark .form-group textarea,
+body.dark .owner-category-item input,
+body.dark .owner-category-item select {
+  background: #252b35;
+  color: #f1f3f6;
+  border: 5px solid #3374a9;
+  border-radius: 8px;
+}
+
+/* 드롭다운 */
+body.dark select {
+  color-scheme: dark;
+}
+
+/* 입력창 선택 시 */
+body.dark .form-group input:focus,
+body.dark .form-group textarea:focus {
+  border-color: #8d7cf5;
+  box-shadow: 0 0 0 2px rgba(141, 124, 245, 0.15);
+}
+
+/* 사진 미리보기 */
+body.dark .photo-preview {
+  background: #252b35;
+  border-color: #414957;
+  color: #a0aab5;
+}
+
+/* 등록 버튼 */
+body.dark .save-button {
+  background: #455a64;
+  color: white;
+}
+
+/* 하단 메뉴 */
+body.dark .bottom-nav {
+  background: #20242d;
+  border-color: #363c47;
+}
+
+body.dark .nav-button {
+  color: #929daa;
+}
+
+body.dark .nav-button.active {
+  color: #a99bff;
+}
+
+/* 집주인 구분 */
+body.dark .owner-category-item label {
+  color: #dce3eb;
+}
+
+/* =========================
+   날짜 입력창 화면 경계 초과 방지
+========================= */
+
+.form-group {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#visitDate {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 49px;
+  margin: 0;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border: 5px solid #66839d;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#visitDate {
+  text-align: center !important;
+}
+
+#visitDate::-webkit-date-and-time-value {
+  text-align: center !important;
+  margin: 0 auto;
+  line-height: 39px;
+}
+
+#visitDate::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  width: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   집주인 구분 및 집주인 정보 박스 통일
+========================= */
+
+
+/* 밝은 화면 */
+body:not(.dark) .owner-category-item input,
+body:not(.dark) .owner-category-item select,
+body:not(.dark) #ownerGender,
+body:not(.dark) #ownerAge {
+  width: 100%;
+  height: 49px;
+  min-height: 49px;
+  box-sizing: border-box;
+  border: 5px solid #66839d !important;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+
+/* 어두운 화면 */
+body.dark .owner-category-item input,
+body.dark .owner-category-item select,
+body.dark #ownerGender,
+body.dark #ownerAge {
+  width: 100%;
+  height: 49px;
+  min-height: 49px;
+  box-sizing: border-box;
+  border: 5px solid #3374a9 !important;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+/* 성별·연령 선택 박스 너비 통일 */
+#ownerGender,
+#ownerAge {
+  display: block;
+}
+
+/* 휴대폰 세 화면에서 두 손가락 확대·축소 방지 */
+html,
+body {
+  touch-action: pan-y;
+  overscroll-behavior: none;
+}
+
+.main-content,
+.page {
+  touch-action: pan-y;
+}
+
+/* =========================
+   재방문 집주인 목록
+========================= */
+
+#pageRevisit {
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+#pageRevisit #ownerList {
+  width: 100%;
+  margin-top: 2px;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* 집주인 한 명의 목록 */
+.owner-list-item {
+  width: 100%;
+  padding: 4px 4px;
+  border-bottom: 1px solid #d9dfe5;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 13px;
+  align-items: center;
+  background: white;
+}
+
+/* 왼쪽 원형 사진 */
+.owner-list-photo {
+  grid-column: 1;
+  grid-row: 1;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5e9ed;
+}
+
+/* 사진이 없는 경우 */
+.owner-list-photo.no-photo {
+  border: 1px solid #d9dfe5;
+  background: #e5e9ed;
+}
+
+/* 오른쪽 정보 영역 */
+.owner-list-info {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  align-self: center;
+}
+
+/* 날짜와 요일 */
+.owner-list-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+/* 최근 방문날짜 */
+.owner-list-date {
+  color: #253443 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 요일 */
+.owner-list-title {
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #253443;
+  text-align: left;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 0;
+}
+
+/* 구역번호 */
+.owner-list-region {
+  margin-top: 1px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.owner-list-region a {
+  color: #337fc0;
+  text-decoration: underline;
+}
+
+/* 집주인 정보 */
+.owner-list-summary {
+  margin-top: 1px;
+  color: #337fc0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 상세 정보 */
+.owner-detail {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  width: 100%;
+  padding: 14px;
+  background: #f4f6f8;
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+/* 상세 사진 */
+.owner-detail-photo {
+  display: block;
+  width: calc(100% + 28px) !important;
+  max-width: none !important;
+  height: auto;
+  object-fit: contain;
+  margin: -14px -14px 12px;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+/* 상세 정보 한 줄 */
+.owner-detail-line {
+  padding: 8px 0;
+  border-bottom: 1px solid #dce2e8;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 수정 입력 항목 */
+.owner-edit-field {
+  margin-bottom: 14px;
+}
+
+.owner-edit-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.owner-edit-field input,
+.owner-edit-field select,
+.owner-edit-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 2px solid #66839d;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  color: #253443;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* 수정 및 저장 버튼 */
+.owner-edit-button,
+.owner-save-button {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #3374a9;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 어두운 화면 */
+body.dark .owner-list-item {
+  background: #20242d;
+  border-color: #363c47;
+}
+
+/* 목록의 수정·주소·전화·삭제 버튼 */
+.owner-list-actions {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  margin-top: 1px;
+}
+
+.owner-action-button {
+  width: 100%;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #3374a9;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.owner-action-button[aria-disabled="true"] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.owner-list-actions a {
+  text-decoration: none;
+  border-bottom: none;
+}
+
+.owner-delete-button {
+  background: transparent;
+  color: #c94b4b;
+}
+
+body.dark .owner-list-title {
+  color: #f1f3f6;
+}
+
+body.dark .owner-list-summary {
+  color: #82b8ed;
+}
+
+body.dark .owner-detail {
+  background: #252b35;
+}
+
+body.dark .owner-detail-line {
+  border-color: #414957;
+  color: #e8edf3;
+}
+
+body.dark .owner-edit-field label {
+  color: #e8edf3;
+}
+
+body.dark .owner-edit-field input,
+body.dark .owner-edit-field select,
+body.dark .owner-edit-field textarea {
+  background: #20242d;
+  color: white;
+  border-color: #3374a9;
+}
+
+/* 수정 화면 취소·저장 버튼 좌우 배치 */
+.owner-edit-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.owner-edit-actions .owner-edit-button,
+.owner-edit-actions .owner-save-button {
+  flex: 1;
+  width: 50%;
+  margin-top: 0;
+}
+
+
+/* 날짜와 방문내용 입력란 너비 통일 */
+
+#visitDate,
+#visitContent,
+.owner-detail .owner-edit-field input[type="date"],
+.owner-detail .owner-edit-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* 휴대폰 날짜 입력란 폭 보정 */
+
+@media (max-width: 600px) {
+
+  .owner-detail .owner-new-date-group {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .owner-detail .owner-new-date-input,
+  .owner-detail input[type="date"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    -webkit-appearance: none;
+    appearance: none;
+    font-size: 16px !important;
+    text-align: center;
+  }
+
+}
+
+/* 방문기록 수정 팝업 버튼 */
+
+.owner-edit-actions button {
+  min-height: 52px;
+  font-size: 20px;
+  font-weight: 700;
+  
+}
+
+/* 밝은 화면 - 방문 기록 날짜만 남색 */
+body:not(.dark) .owner-visit-date {
+  color: #253443 !important;
+}
+
+/* 어두운 화면 - 방문 기록 날짜만 흰색 */
+body.dark .owner-visit-date {
+  color: #FFFFFF !important;
+}
+
+/* 방문 기록마다 아래쪽 실선 표시 */
+.owner-visit-item {
+  border-bottom: 1px solid #b8c2cc !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+/* 어두운 화면 - 상세 보기의 주소와 전화번호 글자색 */
+body.dark .owner-detail-line a,
+body.dark .owner-detail-line {
+  color: #FFFFFF !important;
+}
+
+/* 재방문 목록 비고 내용 */
+.owner-list-memo {
+  margin-top: 1px;
+  color: #253443;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+body.dark .owner-list-memo {
+  color: #e8edf3;
+}
+
+
+/* =========================
+   사진 버튼 및 입력창
+========================= */
+
+/* 사진 파일 선택창 숨김 */
+#ownerPhoto {
+  display: none !important;
+}
+
+/* 사진찍기·파일 보관함 버튼 */
+.photo-choice-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.photo-choice-button {
+  flex: 1;
+  height: 46px;
+  box-sizing: border-box;
+  border: 5px solid #66839d;
+  border-radius: 8px;
+  background: white;
+  color: #253443;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+/* 어두운 화면 */
+body.dark .photo-choice-button {
+  border-color: #3374a9;
+  background: #252b35;
+  color: #f1f3f6;
+}
+
+
+/* 주소·비고·첫 방문내용 글자 이동 방지 */
+#ownerAddress,
+#ownerMemo,
+#visitContent {
+  box-sizing: border-box;
+  text-align: left !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 39px !important;
+  resize: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  -webkit-user-drag: none !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation !important;
+}
+
+
+/* 주소·비고 높이 및 박스 모양 통일 */
+.owner-detail .owner-edit-field textarea {
+  width: 100% !important;
+  height: 49px !important;
+  min-height: 49px !important;
+  padding: 0 10px !important;
+  border: 5px solid #66839d !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+  line-height: 39px !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+  resize: none !important;
+}
+
+/* 이번 방문 기록 - 방문내용 4줄 높이 */
+.owner-detail textarea:not(#ownerAddress):not(#ownerMemo):not(#visitContent) {
+  height: 120px !important;
+  min-height: 120px !important;
+  line-height: 1.5 !important;
+  padding: 10px !important;
+  resize: vertical !important;
+}
+
+/* 어두운 화면 */
+body.dark .owner-detail .owner-edit-field textarea {
+  border-color: #3374a9 !important;
+}
+
+/* 수정 화면 주소와 비고 테두리 두께 */
+#editOwnerAddress,
+#editOwnerMemo {
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-color: #66839d !important;
+}
+
+/* 어두운 화면 */
+body.dark #editOwnerAddress,
+body.dark #editOwnerMemo {
+  border-color: #3374a9 !important;
+}
+
+/* 재방문 상세 보기 버튼별 색상 */
+/* 닫기 - 차분한 회색 */
+.owner-detail-close-button {
+  background-color: #64748B !important;
+  color: #FFFFFF !important;
+}
+
+/* 수정 - 파란색 */
+.owner-detail-edit-button {
+  background-color: #3374A9 !important;
+  color: #FFFFFF !important;
+}
+
+/* 추가 - 녹색 */
+.owner-detail-add-button {
+  background-color: #398568 !important;
+  color: #FFFFFF !important;
+}
+/* 첫 방문내용 줄 간격 줄이기 */
+#visitContent {
+  line-height: 1.3 !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+/* =========================
+   재방문 지도
+========================= */
+
+#pageMap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  padding: 0;
+}
+
+#revisitMap {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+#mapStatus {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 500;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #253443;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 숫자 원형 핀 */
+.revisit-number-icon {
+  background: transparent;
+  border: none;
+}
+
+.revisit-number-icon div {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #3374a9;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+body.dark #mapStatus {
+  background: rgba(32, 36, 45, 0.95);
+  color: white;
+}
